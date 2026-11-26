@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid Abi Zar Al-Ghifari – Home</title>
+  <meta name="description"
+    content="Masjid Abi Zar Al-Ghifari, Maiduguri – Islamic centre offering publications, resources and community services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('masjid.png') center/cover no-repeat;
+      animation: slowZoom 25s ease-in-out infinite alternate;
+      transform: scale(1.05);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom,
+          rgba(5, 5, 15, .45) 0%,
+          rgba(5, 5, 15, .62) 50%,
+          rgba(5, 5, 15, .82) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-emblem {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .9s ease forwards .3s;
+      filter: drop-shadow(0 0 18px rgba(212, 175, 96, .7));
+    }
+
+    .hero-arabic {
+      font-size: clamp(1rem, 2.8vw, 1.5rem);
+      letter-spacing: .25em;
+      color: var(--gold);
+      font-weight: 300;
+      margin-bottom: .5rem;
+      opacity: 0;
+      animation: fadeUp .9s ease forwards .5s;
+      text-shadow: 0 0 30px rgba(212, 175, 96, .4);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 5.5vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: .04em;
+      text-shadow: 0 2px 40px rgba(0, 0, 0, .8);
+      opacity: 0;
+      animation: fadeUp .9s ease forwards .7s;
+    }
+
+    .hero-divider {
+      margin: 1.5rem auto;
+      width: 260px;
+      opacity: 0;
+      animation: fadeUp .9s ease forwards .9s;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: rgba(212, 175, 96, .1);
+      border: 1px solid rgba(212, 175, 96, .32);
+      border-radius: 50px;
+      padding: .45rem 1.3rem;
+      color: var(--gold);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .9s ease forwards 1.05s;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-msg {
+      font-size: clamp(.9rem, 2.2vw, 1.1rem);
+      color: rgba(255, 255, 255, .72);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 500px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp .9s ease forwards 1.2s;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards 1.8s;
+      color: rgba(255, 255, 255, .4);
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 1px solid rgba(212, 175, 96, .5);
+      border-bottom: 1px solid rgba(212, 175, 96, .5);
+      transform: rotate(45deg);
+      animation: scrollBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform: rotate(45deg) translateY(0)
+      }
+
+      50% {
+        transform: rotate(45deg) translateY(4px)
+      }
+    }
+
+    /* ── Address section ── */
+    .address-section {
+      padding: 5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(212, 175, 96, .04) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .address-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 96, .5));
+    }
+
+    .address-text {
+      font-size: clamp(.9rem, 2vw, 1.05rem);
+      color: var(--text-2);
+      line-height: 1.9;
+      font-weight: 300;
+      max-width: 480px;
+    }
+
+    .address-text strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── Publications CTA ── */
+    .pub-section {
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .pub-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('praying.png') center/cover no-repeat;
+      opacity: 0.15;
+      z-index: -1;
+    }
+
+    .pub-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--dark-bg) 0%, transparent 20%, transparent 80%, var(--dark-bg) 100%);
+      z-index: -1;
+    }
+
+    /* ── Grid ── */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      text-align: left;
+    }
+
+    /* ── Book Card ── */
+    .book-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .35s ease, box-shadow .35s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp .7s ease forwards;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .7), 0 0 0 1px rgba(212, 175, 96, .25);
+    }
+
+    /* ── Book Cover ── */
+    .book-cover {
+      width: 100%;
+      aspect-ratio: .72;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .book-cover-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1.2rem;
+      gap: .75rem;
+    }
+
+    /* Left spine bar */
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, .6), rgba(255, 255, 255, .15), rgba(0, 0, 0, .6));
+      z-index: 2;
+    }
+
+    /* Gloss sheen */
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .08) 0%, transparent 50%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+    }
+
+    .cover-emblem {
+      z-index: 4;
+    }
+
+    .cover-emblem svg {
+      width: 52px;
+      height: 52px;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 96, .8));
+    }
+
+    .cover-title-text {
+      z-index: 4;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: .88rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: .04em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+    }
+
+    .cover-subtitle-text {
+      z-index: 4;
+      text-align: center;
+      font-size: .68rem;
+      color: rgba(255, 255, 255, .65);
+      letter-spacing: .08em;
+      line-height: 1.4;
+    }
+
+    .cover-divider {
+      z-index: 4;
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .7;
+    }
+
+    .cover-pub {
+      z-index: 4;
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .8;
+    }
+
+    /* Color themes */
+    .c-blue {
+      background: linear-gradient(155deg, #071d38 0%, #0e3568 60%, #1a4f8a 100%);
+    }
+
+    .c-green {
+      background: linear-gradient(155deg, #071d10 0%, #0e3820 60%, #145e30 100%);
+    }
+
+    .c-teal {
+      background: linear-gradient(155deg, #071d1d 0%, #0e3838 60%, #145e5e 100%);
+    }
+
+    .c-red {
+      background: linear-gradient(155deg, #1d0707 0%, #381010 60%, #5e1818 100%);
+    }
+
+    .c-purple {
+      background: linear-gradient(155deg, #12071d 0%, #250e38 60%, #3d145e 100%);
+    }
+
+    .c-gold {
+      background: linear-gradient(155deg, #1d1407 0%, #38280e 60%, #5e4010 100%);
+    }
+
+    /* ── Card body ── */
+    .book-body {
+      padding: 1rem 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      flex: 1;
+    }
+
+    .book-category {
+      font-size: .55rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-1);
+      line-height: 1.3;
+    }
+
+    .book-subtitle {
+      font-size: .7rem;
+      color: var(--text-2);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: .5rem;
+      margin-top: .4rem;
+      flex-wrap: wrap;
+    }
+
+    .book-actions .btn {
+      font-size: .7rem;
+      padding: .45rem .8rem;
+    }
+
+    /* stagger animation delays */
+    .book-card:nth-child(1) {
+      animation-delay: .05s
+    }
+
+    .book-card:nth-child(2) {
+      animation-delay: .12s
+    }
+
+    .book-card:nth-child(3) {
+      animation-delay: .19s
+    }
+
+    .book-card:nth-child(4) {
+      animation-delay: .26s
+    }
+
+    .book-card:nth-child(5) {
+      animation-delay: .33s
+    }
+
+    .book-card:nth-child(6) {
+      animation-delay: .4s
+    }
+
+    .book-card:nth-child(7) {
+      animation-delay: .47s
+    }
+
+    @media(max-width:600px) {
+      .books-grid {
+        padding: 2.5rem 1.2rem;
+        gap: 1.4rem;
+      }
+    }
+
+    .pub-cta-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── Corners ── */
+    .corner {
+      position: fixed;
+      width: 70px;
+      height: 70px;
+      border-color: rgba(212, 175, 96, .25);
+      border-style: solid;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      animation: fadeIn 1.2s ease forwards 1.5s;
+    }
+
+    .corner-tl {
+      top: 20px;
+      left: 20px;
+      border-width: 2px 0 0 2px
+    }
+
+    .corner-tr {
+      top: 20px;
+      right: 20px;
+      border-width: 2px 2px 0 0
+    }
+
+    .corner-bl {
+      bottom: 20px;
+      left: 20px;
+      border-width: 0 0 2px 2px
+    }
+
+    .corner-br {
+      bottom: 20px;
+      right: 20px;
+      border-width: 0 2px 2px 0
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-brand">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(50,50)">
+          <polygon points="0,-28 6,-10 24,-18 12,-4 28,6 9,6 13,26 0,13 -13,26 -9,6 -28,6 -12,-4 -24,-18 -6,-10"
+            fill="#d4af60" opacity=".95" />
+          <circle cx="0" cy="0" r="8" fill="#d4af60" />
+        </g>
+      </svg>
+      <span class="nav-brand-name">Masjid Abi Zar</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="books.html">Publications</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Corner accents ── -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <svg class="hero-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(50,50)">
+          <polygon points="0,-28 6,-10 24,-18 12,-4 28,6 9,6 13,26 0,13 -13,26 -9,6 -28,6 -12,-4 -24,-18 -6,-10"
+            fill="#d4af60" opacity=".95" />
+          <circle cx="0" cy="0" r="8" fill="#d4af60" />
+        </g>
+      </svg>
+      <p class="hero-arabic">مسجد أبي ذر الغفاري</p>
+      <h1 class="hero-title">Masjid Abi Zar Al-Ghifari</h1>
+      <div class="divider hero-divider">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line r"></div>
+      </div>
+      <div class="hero-badge"><span class="pulse-dot"></span> Website Coming Soon</div>
+      <p class="hero-msg">
+        Our website is currently under construction.<br />
+        We are working hard to bring you something beautiful.<br />
+        Please check back soon — <em>Insha'Allah</em>.
+      </p>
+    </div>
+    <div class="hero-scroll">
+      <span>Explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ── Address ── -->
+  <section class="address-section" id="address">
+    <div class="address-icon">🕌</div>
+    <div style="margin-bottom:1.5rem">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="section-title">Our Location</h2>
+    </div>
+    <p class="address-text">
+      <strong>Masjid Abi Zar Alghifari</strong><br />
+      Abu Zar Alghifari Road, Off Polo Ground<br />
+      Old GRA, Maiduguri<br />
+      Borno State, Nigeria<br /><br />
+      Email: <a href="mailto:masjidab@masjid-abi-zar-al-ghifari.com"
+        style="color:var(--gold); text-decoration:none;">masjidab@masjid-abi-zar-al-ghifari.com</a>
+    </p>
+  </section>
+
+  <!-- ── Publications CTA ── -->
+  <section class="pub-section" id="publications">
+    <div>
+      <p class="section-eyebrow">Free Islamic Library</p>
+      <h2 class="section-title">Publications</h2>
+      <div class="divider" style="max-width:220px; margin:0.4rem auto 0.8rem;">
+        <div class="divider-line"></div>
+        <div class="divider-gem"></div>
+        <div class="divider-line r"></div>
+      </div>
+      <p class="section-sub" style="margin:0 auto">
+        A collection of books published for public benefit. Read online with our
+        immersive book reader, or download the PDF freely.
+      </p>
+    </div>
+    <div class="books-grid" id="books-grid"></div>
+    <div class="pub-cta-btns">
+      <a href="books.html" class="btn btn-gold">Browse All Books</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="https://masjid-abi-zar-al-ghifari.com">masjid-abi-zar-al-ghifari.com</a>
+    &nbsp;·&nbsp; <a
+      href="mailto:masjidab@masjid-abi-zar-al-ghifari.com">masjidab@masjid-abi-zar-al-ghifari.com</a><br />
+    <span style="opacity: 0.8; font-size: 0.9em; display: inline-block; margin-top: 0.4rem;">Masjid Abi Zar Alghifari,
+      Maiduguri, Borno State</span>
+    <div style="margin-top: 1rem;">
+      <div class="visitor-counter">
+        <span class="count-icon">👁</span>
+        <span class="count-label">Total Visits:</span>
+        <span class="count-number" id="visitor-count">...</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Shrink nav on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').style.background =
+        window.scrollY > 60 ? 'rgba(4,4,10,.97)' : 'rgba(4,4,10,.88)';
+    });
+
+    const books = [
+      {
+        file: 'Invocations in Prayer - Arabic & English - FINAL-7.pdf',
+        title: 'Invocations in Prayer',
+        subtitle: "A compilation of the glorifications and supplications of prayer [adhkaar salah]. Precisely as contained in: 'The Salah: The Prophet's Prayer Described' by Muhammad Nasir al-Din al-Albani [R]",
+        category: "Du'a & Adhkar",
+        color: 'c-blue'
+      },
+      {
+        file: "Pray the Prophet's Prayer with Servitude & Humility - Published Final Final-2.pdf",
+        title: "Pray The Prophet's Prayer:",
+        subtitle: "Earnestly striving for humility & obedience; with the aid of inspiring remarks on servitude by Ibn Qayyim [R]",
+        category: "Salah",
+        color: 'c-green'
+      },
+      {
+        file: "Purification & Prophet's Manner of Wudu - Printer's Copy-1-1.pdf",
+        title: "THE PROPHET'S ABLUTION [WUDU'U] EXPLAINED",
+        subtitle: "Purification & the Prophet's manner of Wudu",
+        category: "Taharah",
+        color: 'c-teal'
+      },
+      {
+        file: 'Revised Edition - Prostration for Forgetfulness - PDF.pdf',
+        title: 'The Conditions Governing the Validity of the Prayer & Prostration for Forgetfulness for the Compensation of Errors (Sujudus-Sahw)',
+        subtitle: 'Revised Edition',
+        category: 'Fiqh of Salah',
+        color: 'c-red'
+      },
+      {
+        file: 'Revised_Edition_Menstrual_Blood_&_Worship_Obligations_Copy-1-1.pdf',
+        title: "Treatise on Women's Natural Blood and Worship Obligations",
+        subtitle: 'Revised Edition',
+        category: "Women's Fiqh",
+        color: 'c-purple'
+      },
+      {
+        file: "The Prophet's Prayer Explained - First Edition 2025.pdf",
+        title: "The Prophet's Prayer Explained",
+        subtitle: '[with notation of the pillars, obligations & the emphatic Sunnah acts]',
+        category: 'Salah',
+        color: 'c-gold'
+      },
+      {
+        file: 'Description_of_Prophets_Wudu_Arabic.pdf',
+        title: 'صفة وضوء النبي',
+        subtitle: "The Prophet's Ablution [Wudu'u] Explained (Arabic)",
+        category: 'Taharah',
+        color: 'c-teal'
+      }
+    ];
+
+    // SVG geometric pattern (Islamic 8-star)
+    const patternSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+      <g fill="#d4af60" fill-rule="evenodd">
+        <polygon points="40,4 44,18 58,14 50,26 62,34 48,34 48,50 40,40 32,50 32,34 18,34 30,26 22,14 36,18"/>
+        <circle cx="40" cy="40" r="6" fill="none" stroke="#d4af60" stroke-width="1"/>
+      </g>
+    </svg>`;
+
+    const starSVG = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(50,50)">
+        <polygon points="0,-28 6,-10 24,-18 12,-4 28,6 9,6 13,26 0,13 -13,26 -9,6 -28,6 -12,-4 -24,-18 -6,-10" fill="#d4af60" opacity=".95"/>
+        <circle cx="0" cy="0" r="8" fill="#d4af60"/>
+      </g>
+    </svg>`;
+
+    const grid = document.getElementById('books-grid');
+
+    if (grid) {
+      books.slice(0, 4).forEach(b => {
+        const encodedFile = encodeURIComponent(b.file);
+        const card = document.createElement('article');
+        card.className = 'book-card';
+        card.setAttribute('aria-label', b.title);
+        
+        // Dynamically adjust font size for very long titles to prevent cover overflow
+        const titleLength = b.title.length;
+        const titleFontSize = titleLength > 80 ? '0.62rem' : (titleLength > 40 ? '0.74rem' : '0.88rem');
+        
+        card.innerHTML = `
+          <div class="book-cover ${b.color}">
+            <div class="cover-pattern">${patternSVG.repeat(9)}</div>
+            <div class="book-cover-inner">
+              <div class="cover-emblem">${starSVG}</div>
+              <div class="cover-divider"></div>
+              <p class="cover-title-text" style="font-size: ${titleFontSize}">${b.title}</p>
+              <p class="cover-subtitle-text">${b.subtitle}</p>
+              
+            </div>
+          </div>
+          <div class="book-body">
+            <span class="book-category">${b.category}</span>
+            <div class="book-actions">
+              <a href="reader.html?book=${encodedFile}" class="btn btn-gold" id="read-${encodedFile.slice(0, 20)}">
+                📖 Read Online
+              </a>
+              <a href="books/${b.file}" download class="btn btn-outline" id="dl-${encodedFile.slice(0, 20)}">
+                ⬇ Download
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    async function initVisitorCounter() {
+      const counterEl = document.getElementById('visitor-count');
+      if (!counterEl) return;
+      const namespace = 'masjid_abi_zar';
+      const key = 'visits';
+      const hasVisited = sessionStorage.getItem('visited');
+      const url = hasVisited 
+        ? `https://api.counterapi.dev/v1/${namespace}/${key}`
+        : `https://api.counterapi.dev/v1/${namespace}/${key}/up`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && typeof data.count === 'number') {
+          counterEl.textContent = data.count.toLocaleString();
+          sessionStorage.setItem('visited', 'true');
+        }
+      } catch (e) {
+        console.warn('Visitor counter unavailable', e);
+      }
+    }
+    initVisitorCounter();
+  </script>
+</body>
+
+</html>
