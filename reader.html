@@ -522,12 +522,18 @@ document.getElementById('reader-area').addEventListener('touchend', e => {
 
 // ── Load PDF ──
 async function loadPDF() {
-  const path = 'books/' + bookFile;  // bookFile is already encodeURIComponent'd
+  const candidateNames = [
+    bookFilename,
+    bookFilename.replace(/'/g, '’'),
+    bookFilename.replace(/’/g, "'")
+  ];
+  const uniqueNames = [...new Set(candidateNames)];
+
   try {
     if (window.location.protocol === 'file:') {
       console.warn("CORS security policies prevent fetching local files on file:// protocol. Falling back to native PDF embed.");
       const readerArea = document.getElementById('reader-area');
-      readerArea.innerHTML = `<iframe src="${path}" style="width:100%; height:100%; border:none;"></iframe>`;
+      readerArea.innerHTML = `<iframe src="books/${encodeURIComponent(uniqueNames[0])}" style="width:100%; height:100%; border:none;"></iframe>`;
       document.getElementById('loading-screen').style.display = 'none';
       document.getElementById('page-info').style.display = 'none';
       document.getElementById('page-input').style.display = 'none';
@@ -538,10 +544,15 @@ async function loadPDF() {
     }
 
     // Fetch the entire PDF as an ArrayBuffer first.
-    // This sidesteps PDF.js's internal range/HEAD requests which confuse
-    // some dev servers (Live Server returns 204 on those sub-requests).
-    const res = await fetch(path);
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    // Try straight and curly apostrophe filename variants for existing URLs.
+    let res = null;
+    let path = '';
+    for (const name of uniqueNames) {
+      path = 'books/' + encodeURIComponent(name);
+      res = await fetch(path);
+      if (res.ok) break;
+    }
+    if (!res || !res.ok) throw new Error(`HTTP ${res?.status || 404} ${res?.statusText || 'Not Found'}: ${path}`);
     const data = await res.arrayBuffer();
     const loadTask = pdfjsLib.getDocument({ data });
     pdf   = await loadTask.promise;
